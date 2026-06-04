@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "builds": [{ "src": "src/index.js", "use": "@vercel/node" }],
+  "routes": [{ "src": "/(.*)", "dest": "src/index.js" }],
+  "env": { "NODE_ENV": "production" },
+  "crons": [
+    { "path": "/api/cron/check-orders", "schedule": "*/3 * * * *" },
+    { "path": "/api/cron/expire-orders", "schedule": "*/30 * * * *" },
+    { "path": "/api/cron/sync-digiflazz", "schedule": "0 */6 * * *" },
+    { "path": "/api/cron/sync-buzzerpanel", "schedule": "30 */6 * * *" }
+  ]
+}
